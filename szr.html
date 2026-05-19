@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>数字人生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 全局样式 */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f7fa;
+    }
+    /* 三栏比例严格对应：28% / 44% / 28% */
+    .left-panel { width: 28%; }
+    .center-panel { width: 44%; }
+    .right-panel { width: 28%; }
+  </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+  <!-- 顶部导航栏 -->
+  <header class="h-[60px] bg-white shadow-sm flex items-center px-6 justify-between shrink-0">
+    <div class="flex items-center gap-6">
+      <div class="font-bold text-xl text-blue-600">数字人智作</div>
+      <nav class="flex gap-5 text-sm">
+        <a href="#" class="text-blue-600 font-medium">数字人播报</a>
+        <a href="#" class="text-gray-600 hover:text-blue-600">AI配音</a>
+        <a href="#" class="text-gray-600 hover:text-blue-600">模板库</a>
+        <a href="#" class="text-gray-600 hover:text-blue-600">我的作品</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-4 text-sm">
+      <span class="text-gray-500">客服</span>
+      <span class="text-gray-500">深色模式</span>
+      <button class="px-3 py-1 bg-orange-500 text-white rounded-md">会员充值</button>
+      <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">登</div>
+    </div>
+  </header>
+
+  <!-- 主体三栏区域 -->
+  <main class="flex flex-1 overflow-hidden">
+    <!-- 左侧：文案编辑区 -->
+    <section class="left-panel bg-gray-100 p-4 overflow-y-auto">
+      <h3 class="font-semibold mb-3">文案编辑</h3>
+      <textarea class="w-full h-48 p-3 rounded border border-gray-300 resize-none mb-4" placeholder="输入数字人要说的内容..."></textarea>
+
+      <div class="mb-4">
+        <h4 class="text-sm font-medium mb-2">字幕设置</h4>
+        <div class="flex gap-2 flex-wrap text-xs">
+          <span>字体</span><span>大小</span><span>颜色</span><span>位置</span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h4 class="text-sm font-medium mb-2">镜头管理</h4>
+        <button class="text-xs px-2 py-1 bg-blue-100 rounded">+ 新增镜头</button>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-medium mb-2">BGM背景音乐</h4>
+        <div class="text-xs text-gray-500">选择音乐 / 调节音量</div>
+      </div>
+    </section>
+
+    <!-- 中间：预览区（核心C位） -->
+    <section class="center-panel bg-white p-4 flex flex-col items-center justify-center">
+      <div class="w-full aspect-[9/16] max-w-[320px] bg-gray-200 rounded-lg flex items-center justify-center mb-4">
+        <span class="text-gray-400">数字人实时预览区</span>
+      </div>
+
+      <div class="flex gap-3 text-sm mb-4">
+        <button class="px-2 py-1 border rounded">9:16竖屏</button>
+        <button class="px-2 py-1 border rounded bg-blue-50">16:9横屏</button>
+        <button class="px-2 py-1 border rounded">1:1</button>
+      </div>
+
+      <div class="w-full flex items-center gap-2">
+        <button class="px-3 py-1 bg-blue-500 text-white rounded">播放</button>
+        <div class="flex-1 h-1 bg-gray-200 rounded"></div>
+        <span class="text-xs text-gray-500">00:00</span>
+      </div>
+    </section>
+
+    <!-- 右侧：参数配置区（标签页） -->
+    <section class="right-panel bg-gray-100 p-4 overflow-y-auto">
+      <!-- 标签栏 -->
+      <div class="flex border-b mb-4 text-sm">
+        <button class="tab-btn px-3 py-2 border-b-2 border-blue-500 text-blue-600" data-tab="person">数字人形象</button>
+        <button class="tab-btn px-3 py-2 text-gray-500" data-tab="voice">语音配置</button>
+        <button class="tab-btn px-3 py-2 text-gray-500" data-tab="video">视频设置</button>
+        <button class="tab-btn px-3 py-2 text-gray-500" data-tab="advance">高级设置</button>
+      </div>
+
+      <!-- 标签内容 -->
+      <div class="tab-content" id="person">
+        <h4 class="text-sm font-medium mb-2">选择形象</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="h-20 bg-white rounded border"></div>
+          <div class="h-20 bg-white rounded border"></div>
+          <div class="h-20 bg-white rounded border"></div>
+          <div class="h-20 bg-white rounded border"></div>
+        </div>
+      </div>
+
+      <div class="tab-content hidden" id="voice">
+        <h4 class="text-sm font-medium mb-2">音色选择</h4>
+        <div class="text-xs text-gray-500 mb-2">男女声、情感、语速、语调</div>
+        <button class="text-xs px-2 py-1 bg-blue-100 rounded">试听</button>
+      </div>
+
+      <div class="tab-content hidden" id="video">
+        <h4 class="text-sm font-medium mb-2">导出设置</h4>
+        <div class="text-xs text-gray-500">分辨率：720P / 1080P / 4K</div>
+      </div>
+
+      <div class="tab-content hidden" id="advance">
+        <h4 class="text-sm font-medium mb-2">唇形/动作设置</h4>
+        <div class="text-xs text-gray-500">唇形精度、手势、眨眼</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部操作栏 -->
+  <footer class="h-[70px] bg-gray-800 text-white flex items-center px-6 justify-between shrink-0">
+    <div class="flex gap-4 text-sm">
+      <span>撤销</span>
+      <span>重做</span>
+      <span>保存草稿</span>
+    </div>
+    <button class="px-6 py-2 bg-purple-500 rounded-md font-medium text-base">生成视频</button>
+    <div class="text-xs text-gray-300">算力消耗：0 / 预览 / 下载</div>
+  </footer>
+
+  <!-- 标签页切换JS -->
+  <script>
+    const btns = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    btns.forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.dataset.tab;
+        btns.forEach(b => {
+          b.classList.remove('border-b-2','border-blue-500','text-blue-600');
+          b.classList.add('text-gray-500');
+        });
+        btn.classList.add('border-b-2','border-blue-500','text-blue-600');
+        btn.classList.remove('text-gray-500');
+        contents.forEach(c => c.classList.add('hidden'));
+        document.getElementById(tab).classList.remove('hidden');
+      }
+    })
+  </script>
+
+</body>
+</html>
